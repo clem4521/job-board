@@ -1,10 +1,14 @@
-import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import './app.css';
+import HomePage from './home/HomePage';
 
 function App() {
   return (
-    <>
-      <h1>Hello World</h1>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<HomePage/>}/>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
