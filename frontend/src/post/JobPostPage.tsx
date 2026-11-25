@@ -31,36 +31,53 @@ function JobPostPage(){
     },[]);
     return (
         <div>
+            <main className="w-full min-h-[95vh] box-border overflow-x-hidden">
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-4 w-full min-w-0 px-4">
 
-            <main>
-                <div className="flex flex-col">
-                    <span>Similar Jobs</span>
-                    <span>WORKING IN PROGRESS</span>
-                </div>
-                <div className="absolute left-[50%] w-125 -translate-x-62.5 top-0">
-                    {isEmpty?
-                        <div>
-                            <span>Job Does not Exits</span>
-                            <span></span>
-                        </div>:
-                        <div className="flex flex-col">
-                            <div className="border flex flex-col">
-                                <span>{jobInfo?.Role}</span>
-                                <span className="">{jobInfo?.BussinessName}</span>
-                                <span className="absolute right-0">{jobInfo?.PayType}</span>
+                    {/* Box One */}
+                    <div className="border rounded-md p-3 min-w-0 max-w-full flex flex-col">
+                        <span>Similar Jobs</span>
+                        <span>WORKING IN PROGRESS</span>
+                    </div>
+
+                    {/* Box Two */}
+                    <div className="border rounded-md p-3 min-w-0 max-w-full">
+                        {isEmpty ?
+                            <div>
+                                <span>Job Does not Exist</span>
+                            </div> :
+                            <div className="flex flex-col min-w-0">
+
+                                <div className="border flex flex-col relative p-3">
+                                    <span>{jobInfo?.Role}</span>
+                                    <span>{jobInfo?.BussinessName}</span>
+                                    <span className="absolute right-2 top-2">
+                                        {jobInfo?.PayType}
+                                    </span>
+                                </div>
+
+                                <span>Description:</span>
+
+                                <p className="w-full min-w-0 max-w-full whitespace-pre-line wrap-break-word">
+                                    {jobInfo?.Description?.replace(/\s+/g, " ").trim()}
+                                </p>
                             </div>
-                            <span>Description:</span>
-                            <span>{jobInfo?.Description}</span>
-                        </div>
-                    }
-                    <button className="bg-green-500 text-white font-semibold w-20 rounded-md pb-1">Apply</button>
-                </div>
-                <div className="absolute flex flex-col right-0 top-0 w-95">
-                    <span>About the Company</span>
-                    <span>WORKING IN PROGRESS</span>
+                        }
+
+                        <button className="bg-green-500 text-white font-semibold w-20 rounded-md pb-1 mt-3">
+                            Apply
+                        </button>
+                    </div>
+ 
+                    {/* Box Three */}
+                    <div className="border rounded-md p-3 min-w-0 max-w-full flex flex-col">
+                        <span>About the Company</span>
+                        <span>WORKING IN PROGRESS</span>
+                    </div>
+
                 </div>
             </main>
-            
+                        
         </div>
     )
 }
