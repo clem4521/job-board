@@ -1,8 +1,37 @@
+import { useEffect, useState } from "react";
+import instance from "../utils/axiosConfig";
+import type { JobPost } from "../utils/types/JobPostTypes";
+import { Link } from "react-router";
+
 function HomePage(){
+    const [posts,setPost] = useState<JobPost[]>([]);
+
+    useEffect(()=>{
+        instance.get<JobPost[]>("/api/jobs")
+            .then((res)=>{
+                setPost(res.data);
+            }).catch((error)=>{
+                console.log(error);
+            }).finally(()=>{
+                
+            });
+    },[]);
+
     return(
         <div>
-            <main>
+            <main className="border">
                 <h1>Home</h1>
+                <div className="relative left-[50%] w-[30vw] translate-x-[-15vw] text-[12px] lg:text-[16px] flex flex-col gap-4 ">
+                    {posts.map((post)=>(
+                        <Link to={""}>
+                            <div className="border rounded-sm pl-2 relative group cursor-default">
+                                <span className="group-hover:border-b">{post.Role}</span><br/>
+                                <span>{post.BussinessName}</span>
+                                <span className="absolute right-0 pr-2 top-0 hidden lg:block md:block">{post.PayType}</span>
+                            </div>
+                        </Link>
+                    ))}
+                </div>
             </main>
         </div>
     )

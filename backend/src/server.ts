@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import jobsRouter from "./router/jobs/JobRouter.js";
 import mongodb from "./utils/mongodb.js";
 import bodyParser from "body-parser";
+import cors from "cors";
 
 import dns from "node:dns";
 
@@ -10,6 +11,11 @@ dotenv.config({quiet:true});
 
 const server = express();
 const port = process.env.PORT;
+
+server.use(cors({
+    origin:process.env.FRONTENDURL,
+    credentials: true
+}));
 
 server.use(bodyParser.urlencoded({extended:true}))
 server.use(bodyParser.json())
@@ -22,7 +28,6 @@ dns.setServers([
     "8.8.4.4"
 ]);
 
-
 async function conectToDB(){
     try{
         await mongodb.connect();
@@ -32,8 +37,6 @@ async function conectToDB(){
         console.log(error);
     }
 }
-
-
 
 conectToDB();
 
