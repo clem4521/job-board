@@ -1,6 +1,7 @@
 import type {Request,Response} from "express";
 import mongodb from "../../utils/mongodb.js";
 import type { JobPost, PayType } from "../../types/JobsType.js";
+import { ObjectId } from "mongodb";
 class JobsController{
 
     constructor(){};
@@ -13,26 +14,48 @@ class JobsController{
         res.json(jobsPosts);
     }
 
-    getJobsPost(){}
+    async getJobsPost(req:Request,res:Response){
+        const params = req.params;
+        const id = params.id;
+        try {
+            const db = await mongodb.db("test");
+            const jobsPosts =  await db.collection<JobPost>("JobPosts");
+            const data = await jobsPosts.findOne({_id:new ObjectId(String(id))});
+            if(data === null){
+                return res.json({"Status":"Not Exists"})
+            }
+            res.json({
+                "Status":"Ok",
+                "info":data
+            });
+        } catch (error) {
+            res.json({"Status":"Error"})
+        }
+    }
     async createJobpost(req:Request,res:Response){
         const {role,bussinessName,description,payType} = req.body;
-        const db = await mongodb.db("test");
-        const jobsPosts = db.collection<JobPost>("JobPosts");
-
         const currentTime = new Date();
 
-        await jobsPosts.insertOne({
-            Role:role,
-            BussinessName:bussinessName,
-            Description:description,
-            PayType:payType,
-            CreateAt:currentTime,
-            LastEditedAt:currentTime
-        });
+        try {
+            const db = await mongodb.db("test");
+            const jobsPosts = db.collection<JobPost>("JobPosts");
 
-        res.status(201).json({
-            message: "Job created successfully"
-        });
+            await jobsPosts.insertOne({
+                Role:role,
+                BussinessName:bussinessName,
+                Description:description,
+                PayType:payType,
+                CreateAt:currentTime,
+                LastEditedAt:currentTime
+            });
+
+            res.status(201).json({
+                message: "Job created successfully"
+            });
+        } catch (error) {
+            console.log(error);
+            res.json({"Status":"Error"});
+        }
     }
     editJobPost(){}
     deleteJobPost(){}

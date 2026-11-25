@@ -23,7 +23,7 @@ function HomePage(){
                 <h1>Home</h1>
                 <div className="relative left-[50%] w-[30vw] translate-x-[-15vw] text-[12px] lg:text-[16px] flex flex-col gap-4 ">
                     {posts.map((post)=>(
-                        <Link to={""}>
+                        <Link to={`/${post._id}`}>
                             <div className="border rounded-sm pl-2 relative group cursor-default">
                                 <span className="group-hover:border-b">{post.Role}</span><br/>
                                 <span>{post.BussinessName}</span>

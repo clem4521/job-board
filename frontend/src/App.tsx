@@ -8,7 +8,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path='/' element={<HomePage/>}/>
-        <Route path='/:role' element={<JobPostPage/>}/>
+        <Route path='/:id' element={<JobPostPage/>}/>
       </Routes>
     </BrowserRouter>
   )
