@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import instance from "../utils/axiosConfig";
 import type { JobPost } from "../utils/types/JobPostTypes";
+import NavBar from "../shared/components/NavBar";
 
 function JobPostPage(){
     const param = useParams();
     const id = param.id;
     const [jobInfo,setJobInfo] = useState<JobPost>();
     const [isEmpty,setIsEmpty] = useState<boolean>(false);
+
+    let navigate = useNavigate();
 
     useEffect(()=>{
         instance.get(`/api/jobs/${id}`)
@@ -31,7 +34,11 @@ function JobPostPage(){
     },[]);
     return (
         <div>
+            <NavBar/>
             <main className="w-full min-h-[95vh] box-border overflow-x-hidden">
+                <div>
+                    <button onClick={()=>{navigate(-1)}}>Back</button>
+                </div>
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr_1fr] gap-4 w-full min-w-0 px-4">
 
                     {/* Box One */}
@@ -64,7 +71,7 @@ function JobPostPage(){
                             </div>
                         }
 
-                        <button className="bg-green-500 text-white font-semibold w-20 rounded-md pb-1 mt-3">
+                        <button className={`bg-green-500 text-white font-semibold w-20 rounded-md pb-1 mt-3 ${isEmpty?"hidden":"block"}`}>
                             Apply
                         </button>
                     </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import instance from "../utils/axiosConfig";
 import type { JobPost } from "../utils/types/JobPostTypes";
 import { Link } from "react-router";
+import NavBar from "../shared/components/NavBar";
 
 function HomePage(){
     const [posts,setPost] = useState<JobPost[]>([]);
@@ -19,6 +20,7 @@ function HomePage(){
 
     return(
         <div>
+            <NavBar/>
             <main className="border">
                 <h1>Home</h1>
                 <div className="relative left-[50%] w-[30vw] translate-x-[-15vw] text-[12px] lg:text-[16px] flex flex-col gap-4 ">
