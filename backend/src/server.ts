@@ -6,6 +6,7 @@ import bodyParser from "body-parser";
 import cors from "cors";
 
 import dns from "node:dns";
+import authRouter from "./router/auth/AuthRouter.js";
 
 dotenv.config({quiet:true});
 
@@ -21,7 +22,7 @@ server.use(bodyParser.urlencoded({extended:true}))
 server.use(bodyParser.json())
 
 server.use("/api",jobsRouter);
-
+server.use("/api",authRouter);
 
 dns.setServers([
     "8.8.8.8",
