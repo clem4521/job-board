@@ -10,6 +10,10 @@ class JobsController{
         const db = await mongodb.db("test");
 
         const jobsPosts = await db.collection<JobPost>("JobPosts").find({}).toArray();
+
+        if(jobsPosts.length == 0){
+            res.json({"Status":"Empty","Message":"There is no job post"})
+        }
     
         res.json(jobsPosts);
     }
