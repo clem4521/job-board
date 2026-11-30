@@ -24,7 +24,8 @@ function HomePage(){
             <main className="border">
                 <h1>Home</h1>
                 <div className="relative left-[50%] w-[30vw] translate-x-[-15vw] text-[12px] lg:text-[16px] flex flex-col gap-4 ">
-                    {posts.map((post)=>(
+                    {posts.length<0?(
+                    posts.map((post)=>(
                         <Link to={`/${post._id}`}>
                             <div className="border rounded-sm pl-2 relative group cursor-default">
                                 <span className="group-hover:border-b">{post.Role}</span><br/>
@@ -32,7 +33,12 @@ function HomePage(){
                                 <span className="absolute right-0 pr-2 top-0 hidden lg:block md:block">{post.PayType}</span>
                             </div>
                         </Link>
-                    ))}
+                    ))):(
+                        <div>
+                            <span>There is no job post at the moment</span>
+                        </div>
+                    )
+                    }
                 </div>
             </main>
         </div>
