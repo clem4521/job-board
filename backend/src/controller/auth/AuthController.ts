@@ -1,5 +1,6 @@
 import type { Request,Response } from "express";
 import mysqlIntance from "../../utils/mysqlConfig.js";
+import bcrypt from "bcrypt";
 
 class AuthController{
     constructor(){
@@ -10,6 +11,7 @@ class AuthController{
         const createUserQuery = `INSERT INTO user(first_name,last_name,email,password,create_AT,last_edited) VALUES (?,?,?,?,?,?)`
         const {first_name,last_name,email,password} = req.body||{};
         const current_date = new Date();
+        const saltRounds = 10;
 
         if(!first_name||!last_name||!email||!password){
             res.json({
@@ -20,8 +22,12 @@ class AuthController{
         }
         
         try{
-            //TODO:Encrypt password 
-            const results = await mysqlIntance.query(createUserQuery,[first_name,last_name,email,password,current_date,current_date]);
+            const salt = await bcrypt.genSalt(saltRounds);
+
+            const hash = await bcrypt.hash(password, salt);
+
+            const results = await mysqlIntance.query(createUserQuery,[first_name,last_name,email,hash,current_date,current_date]);
+
             res.json({
                 "Status":"Successful",
                 "Message":"Account was created"
