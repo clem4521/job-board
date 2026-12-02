@@ -1,6 +1,14 @@
 import type { Request,Response } from "express";
 import mysqlIntance from "../../utils/mysqlConfig.js";
 import bcrypt from "bcrypt";
+import type { RowDataPacket } from "mysql2";
+
+interface User extends RowDataPacket{
+    first_name:string
+    last_name:string
+    email:string
+    password:string
+}
 
 class AuthController{
     constructor(){
@@ -26,7 +34,7 @@ class AuthController{
 
             const hash = await bcrypt.hash(password, salt);
 
-            const results = await mysqlIntance.query(createUserQuery,[first_name,last_name,email,hash,current_date,current_date]);
+            const results = await mysqlIntance.query<User[]>(createUserQuery,[first_name,last_name,email,hash,current_date,current_date]);
 
             res.json({
                 "Status":"Successful",
@@ -47,6 +55,32 @@ class AuthController{
         }
     }
 
+    async login(req:Request,res:Response){
+        const {email,password} = req.body;
+        const getUserInfoQuery = `SELECT email,password FROM user WHERE email = ?`;
+
+        try {
+            const results = await mysqlIntance.query<User[]>(getUserInfoQuery,[email]);
+            const user: User|undefined = results[0][0];
+
+            if (user === undefined) {
+                return res.status(404).json({
+                    Status: "Error",
+                    Message: "User not found"
+                });
+            }
+
+            const passwordFromDB = user.password;
+            const decrypt = await bcrypt.compare(password,passwordFromDB);
+
+            if(decrypt){
+                
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
     async createTable(): Promise<void> {
         const createUserTableQuery = `
             CREATE TABLE IF NOT EXISTS user (
@@ -59,8 +93,6 @@ class AuthController{
                 last_edited DATETIME NOT NULL
             )
         `;
-
-        console.log("no")
 
         try {
             const results = await mysqlIntance.query(createUserTableQuery);
