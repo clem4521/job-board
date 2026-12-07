@@ -24,13 +24,13 @@ function HomePage(){
             <main className="border">
                 <h1>Home</h1>
                 <div className="relative left-[50%] w-[30vw] translate-x-[-15vw] text-[12px] lg:text-[16px] flex flex-col gap-4 ">
-                    {posts.length<0?(
-                    posts.map((post)=>(
-                        <Link to={`/${post._id}`}>
+                    {posts.length>0?(
+                    posts.map(({_id,Role,BussinessName,PayType}:JobPost)=>(
+                        <Link key={_id} to={`/${_id}`}>
                             <div className="border rounded-sm pl-2 relative group cursor-default">
-                                <span className="group-hover:border-b">{post.Role}</span><br/>
-                                <span>{post.BussinessName}</span>
-                                <span className="absolute right-0 pr-2 top-0 hidden lg:block md:block">{post.PayType}</span>
+                                <span className="group-hover:border-b">{Role}</span><br/>
+                                <span>{BussinessName}</span>
+                                <span className="absolute right-0 pr-2 top-0 hidden lg:block md:block">{PayType}</span>
                             </div>
                         </Link>
                     ))):(
