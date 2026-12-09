@@ -15,7 +15,7 @@ function JobPostPage(){
     useEffect(()=>{
         instance.get(`/api/jobs/${id}`)
         .then((res)=>{
-            console.log(res)
+            //console.log(res)
             switch (res.data.Status) {
                 case 'Ok':
                     setJobInfo(res.data.info);
