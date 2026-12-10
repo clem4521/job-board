@@ -4,9 +4,12 @@ import jobsRouter from "./router/jobs/JobRouter.js";
 import mongodb from "./utils/mongodb.js";
 import bodyParser from "body-parser";
 import cors from "cors";
+import coookieParser from "cookie-parser";
+import type { Request,Response } from "express";
 
 import dns from "node:dns";
 import authRouter from "./router/auth/AuthRouter.js";
+import Authenicate from "./middleware/auth/Authenicate.js";
 
 dotenv.config({quiet:true});
 
@@ -20,9 +23,15 @@ server.use(cors({
 
 server.use(bodyParser.urlencoded({extended:true}))
 server.use(bodyParser.json())
+server.use(coookieParser())
 
 server.use("/api",jobsRouter);
 server.use("/api",authRouter);
+
+//Test
+server.get("/test",Authenicate,function (req,res){
+    res.send("get tokein middleware");
+})
 
 dns.setServers([
     "8.8.8.8",

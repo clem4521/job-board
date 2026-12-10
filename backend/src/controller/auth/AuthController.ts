@@ -2,6 +2,14 @@ import type { Request,Response } from "express";
 import mysqlIntance from "../../utils/mysqlConfig.js";
 import bcrypt from "bcrypt";
 import type { RowDataPacket } from "mysql2";
+import jwt from "jsonwebtoken";
+import cookieParser from "cookie-parser";
+import dotenv from "dotenv";
+import type { PrivateKey,Secret } from "jsonwebtoken";
+
+dotenv.config({quiet:true});
+
+const secert_key:Secret|PrivateKey = process.env.SECERT_KEY!;
 
 interface User extends RowDataPacket{
     first_name:string
@@ -32,9 +40,21 @@ class AuthController{
         try{
             const salt = await bcrypt.genSalt(saltRounds);
 
-            const hash = await bcrypt.hash(password, salt);
+            const hash_password = await bcrypt.hash(password, salt);
 
-            const results = await mysqlIntance.query<User[]>(createUserQuery,[first_name,last_name,email,hash,current_date,current_date]);
+            const results = await mysqlIntance.query<User[]>(createUserQuery,[first_name,last_name,email,hash_password,current_date,current_date]);
+            
+            //Add private key
+            const token = jwt.sign({email:email},secert_key,{algorithm:"HS256"});
+
+            console.log(token);
+
+            res.cookie("token",token,{
+                httpOnly:true,
+                secure:false,
+                sameSite:"lax",
+                maxAge:60*60*1000
+            });
 
             res.json({
                 "Status":"Successful",
