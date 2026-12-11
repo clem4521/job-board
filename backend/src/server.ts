@@ -5,7 +5,6 @@ import mongodb from "./utils/mongodb.js";
 import bodyParser from "body-parser";
 import cors from "cors";
 import coookieParser from "cookie-parser";
-import type { Request,Response } from "express";
 
 import dns from "node:dns";
 import authRouter from "./router/auth/AuthRouter.js";

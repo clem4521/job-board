@@ -6,6 +6,7 @@ import type { User } from "../utils/types/UserTypes";
 function RegisterPage(){
     const navigate = useNavigate();
     const [isError,setIsError] = useState<boolean>(false);
+    const [isEmailExist,setIsEmailExist] = useState<boolean>(false);
 
     const [user,SetUser] = useState<User>({
         first_name:"",
@@ -22,7 +23,7 @@ function RegisterPage(){
             setIsError(true);
             return;
         }
-
+        setIsEmailExist(false);
         setIsError(false);
        
         try {
@@ -32,8 +33,12 @@ function RegisterPage(){
                 email:user?.email,
                 password:user?.password
             }).then((res)=>{
-                console.log(res);
-                navigate("/");
+                if(res.data.Message == "Email already exist"){
+                    setIsEmailExist(true);
+                    return;
+                }
+
+                navigate("/")
             });
         } catch (error) {
             console.log(error);
@@ -55,6 +60,7 @@ function RegisterPage(){
                 <label>Password</label>
                 <input id="password_id" value={user?.password} onChange={(e)=>{SetUser({...user,password:e.target.value})}} placeholder="pa33wurd12@1" type="password" className="outline-1 pl-[0.5vw] rounded-sm"/>
                 <span className={`${isError?"block":"hidden"}`}>Missing Infomation</span>
+                <span className={`${isEmailExist?"block":"hidden"}`}>Email Already Exists</span>
                 <button onClick={createNewUser}className="bg-green-500 text-white font-bold w-[8vw] translate-x-[10vw] mt-[4%] mb-[4%] rounded-lg ">Sign Up</button>
                 <div className="flex">
                     <button type="button" onClick={() => navigate("/")} className="">Back</button>
