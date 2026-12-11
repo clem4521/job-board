@@ -45,7 +45,7 @@ class AuthController{
             const results = await mysqlIntance.query<User[]>(createUserQuery,[first_name,last_name,email,hash_password,current_date,current_date]);
             
             //Add private key
-            const token = jwt.sign({email:email},secert_key,{algorithm:"HS256"});
+            const token = jwt.sign({email:email},secert_key,{algorithm:"HS256",expiresIn:"1h"});
 
             console.log(token);
 
