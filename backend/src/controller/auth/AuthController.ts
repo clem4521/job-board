@@ -29,6 +29,12 @@ class AuthController{
         const current_date = new Date();
         const saltRounds = 10;
 
+        const token = req.cookies.token;
+
+        if(token){
+            res.json({"Status":"","Message":"You are already login"});
+        }
+
         if(!first_name||!last_name||!email||!password){
             res.json({
                 "Status":"Error",
