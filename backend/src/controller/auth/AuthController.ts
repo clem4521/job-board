@@ -108,6 +108,16 @@ class AuthController{
         }
     }
 
+    logout(req:Request,res:Response){
+        const token = req.cookies.token;
+        if(token == undefined){
+            res.json({"Status":"Error","Message":"User is not login"});
+        }
+        res.clearCookie("token");
+
+        res.json({"Status":"Success","Message":"User has been logout"});
+    }
+
     async createTable(): Promise<void> {
         const createUserTableQuery = `
             CREATE TABLE IF NOT EXISTS user (
