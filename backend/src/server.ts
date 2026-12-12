@@ -16,18 +16,20 @@ dotenv.config({quiet:true});
 const server = express();
 const port = process.env.PORT;
 
+//Middlewares
 server.use(cors({
     origin:process.env.FRONTENDURL,
     credentials: true
 }));
-
 server.use(bodyParser.urlencoded({extended:true}))
 server.use(bodyParser.json())
 server.use(coookieParser())
 
+//Routers
 server.use("/api",jobsRouter);
 server.use("/api",authRouter);
 server.use("/api",profileRouter);
+
 //Test
 server.get("/test",Authenicate,function (req,res){
     res.send("get tokein middleware");
