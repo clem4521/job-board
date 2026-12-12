@@ -42,7 +42,7 @@ function NavBar(){
                         </>
                     ):(
                         <>
-                            <button className="hover:text-gray-200">Login</button>
+                            <button onClick={()=>{navigate("/auth/login")}} className="hover:text-gray-200">Login</button>
                             <button onClick={()=>{navigate("/auth/register")}} className="hover:text-gray-200">Register</button>
                         </>
                     )
