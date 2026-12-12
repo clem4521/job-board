@@ -9,6 +9,7 @@ import coookieParser from "cookie-parser";
 import dns from "node:dns";
 import authRouter from "./router/auth/AuthRouter.js";
 import Authenicate from "./middleware/auth/Authenicate.js";
+import profileRouter from "./router/profile/ProfileRouter.js";
 
 dotenv.config({quiet:true});
 
@@ -26,7 +27,7 @@ server.use(coookieParser())
 
 server.use("/api",jobsRouter);
 server.use("/api",authRouter);
-
+server.use("/api",profileRouter);
 //Test
 server.get("/test",Authenicate,function (req,res){
     res.send("get tokein middleware");
