@@ -21,7 +21,7 @@ function NavBar(){
                 setIsAuthenicate(true);   
             } catch (error: any) {
                 if (error.response?.status === 401) {
-                    console.log("User is not authenticated");
+                    // console.log("User is not authenticated");
                     setIsAuthenicate(false);
                 }
             }
