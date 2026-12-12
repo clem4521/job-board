@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import instance from "../utils/axiosConfig";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { User } from "../utils/types/UserTypes";
 
 function RegisterPage(){
@@ -14,6 +14,14 @@ function RegisterPage(){
         email:"",
         password:""
     });
+
+    useEffect(()=>{
+        instance.get("/api/auth/isAuthenicate").then((res)=>{
+            if(res.data == true){
+                navigate("/")
+            }
+        });
+    },[]);
 
 
     async function createNewUser(e:React.MouseEvent<HTMLButtonElement>){

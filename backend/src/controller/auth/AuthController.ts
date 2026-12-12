@@ -129,6 +129,10 @@ class AuthController{
             throw error;
         }
     }
+
+    isAuthenicate(req:Request,res:Response){
+        res.send(true);
+    }
 }
 
 export default AuthController;

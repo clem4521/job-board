@@ -1,10 +1,11 @@
 import express,{Router} from "express";
 import AuthController from "../../controller/auth/AuthController.js";
+import Authenticate from "../../middleware/auth/Authenicate.js";
 
 const authRouter = express.Router();
 const authController = new AuthController();
 
 authRouter.post("/auth/register", authController.createUser);
 authRouter.get("/auth/login",authController.login);
-
+authRouter.get("/auth/isAuthenicate",Authenticate,authController.isAuthenicate);
 export default authRouter;
