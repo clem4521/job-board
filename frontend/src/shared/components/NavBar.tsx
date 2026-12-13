@@ -31,8 +31,8 @@ function NavBar(){
     },[]);
 
     return(
-        <header className="w-full border h-7 lg:h-7.5  bg-green-400">
-            <nav className="flex flex-row lg:-translate-y-0.5 lg:text-[20px]">
+        <header className="w-full border h-7 lg:h-10 bg-green-400">
+            <nav className="flex flex-row lg:translate-y-0.5 lg:text-[20px]">
                 <Link to={"/"} className="pl-2 w-[2vw]"><span className="text-white font-semibold">JP</span></Link>
                 <div className="absolute right-0 mr-4 gap-2 text-white font-semibold hidden lg:flex lg:flex-rows">
                    {
