@@ -62,22 +62,24 @@ function RegisterPage(){
     return (
         <div>
             <form className="relative left-[50%] top-[5vh] translate-x-[-15vw] border w-[30vw] h-[60vh] rounded-sm p-[1%] flex flex-col">
-                <span className="">Register</span>
-                <span>Create A New Account</span>
-                <label>First name</label>
-                <input id="first_name_id" value={user?.name.first_name} onChange={(e)=>{SetUser({...user,name:{...user.name,first_name:e.target.value}})}} placeholder="John" type="text" className="outline-1 pl-[0.5vw] rounded-sm"/>
-                <label>Last Name</label>
-                <input id="last_name_id" value={user?.name.last_name} onChange={(e)=>{SetUser({...user,name:{...user.name,last_name:e.target.value}})}} placeholder="Doe" type="text" className="outline-1 pl-[0.5vw] rounded-sm"/>
-                <label>Email</label>
-                <input id="email_id" value={user?.user_credentials.email} onChange={(e)=>{SetUser({...user,user_credentials:{...user.user_credentials,email:e.target.value}})}} placeholder="example1234@gmail.com" type="text" className="outline-1 pl-[0.5vw] rounded-sm"/>
-                <label>Password</label>
-                <input id="password_id" value={user?.user_credentials.password} onChange={(e)=>{SetUser({...user,user_credentials:{...user.user_credentials,password:e.target.value}})}} placeholder="pa33wurd12@1" type="password" className="outline-1 pl-[0.5vw] rounded-sm"/>
-                <span className={`${isMissingInfo?"block":"hidden"}`}>Missing Infomation</span>
-                <span className={`${isEmailExist?"block":"hidden"}`}>Email Already Exists</span>
-                <button onClick={createNewUser}className="bg-green-500 text-white font-bold w-[8vw] translate-x-[10vw] mt-[4%] mb-[4%] rounded-lg ">Sign Up</button>
+                <span className="lg:text-[36px] font-bold">Register</span>
+                <span className="lg:text-[24px]">Create A New Account</span>
+                <div className="flex flex-col gap-[4px]">
+                    <label className="lg:text-[20px]">First name</label>
+                    <input id="first_name_id" value={user?.name.first_name} onChange={(e)=>{SetUser({...user,name:{...user.name,first_name:e.target.value}})}} placeholder="John" type="text" className="outline-1 pl-[0.5vw] rounded-sm"/>
+                    <label className="lg:text-[20px]">Last Name</label>
+                    <input id="last_name_id" value={user?.name.last_name} onChange={(e)=>{SetUser({...user,name:{...user.name,last_name:e.target.value}})}} placeholder="Doe" type="text" className="outline-1 pl-[0.5vw] rounded-sm"/>
+                    <label className="lg:text-[20px]">Email</label>
+                    <input id="email_id" value={user?.user_credentials.email} onChange={(e)=>{SetUser({...user,user_credentials:{...user.user_credentials,email:e.target.value}})}} placeholder="example1234@gmail.com" type="text" className="outline-1 pl-[0.5vw] rounded-sm"/>
+                    <label className="lg:text-[20px]">Password</label>
+                    <input id="password_id" value={user?.user_credentials.password} onChange={(e)=>{SetUser({...user,user_credentials:{...user.user_credentials,password:e.target.value}})}} placeholder="pa33wurd12@1" type="password" className="outline-1 pl-[0.5vw] rounded-sm"/>
+                </div>
+                <span className={`${isMissingInfo?"block":"hidden"} lg:text-[20px]`}>Missing Infomation</span>
+                <span className={`${isEmailExist?"block":"hidden"} lg:text-[20px]`}>Email Already Exists</span>
+                <button onClick={createNewUser}className="bg-green-500 text-white font-bold w-[8vw] lg:w-[4vw] translate-x-[10vw] lg:translate-x-[11.5vw] mt-[4%] mb-[4%] rounded-lg lg:text-[20px]">Sign Up</button>
                 <div className="flex">
-                    <button type="button" onClick={() => navigate("/")} className="">Back</button>
-                    <button className="ml-auto">Forgot Password</button>
+                    <button type="button" onClick={() => navigate("/")} className="lg:text-[20px]">Back</button>
+                    <button className="ml-auto lg:text-[20px]">Forgot Password</button>
                 </div>
             </form>
         </div>
