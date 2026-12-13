@@ -48,7 +48,7 @@ function LoginPage(){
         <>
            <form>
                  <div className="relative left-[50%] top-[5vh] translate-x-[-15vw] border w-[30vw] h-[40vh] rounded-sm p-[1%] flex flex-col">
-                    <h1 className="text-4xl font-bold">Login</h1>
+                    <h1 className="lg:text-[36px] font-bold">Login</h1>
                     <div>
                         <div className="flex flex-col">
                             <label className="lg:text-[20px]">Email</label>
