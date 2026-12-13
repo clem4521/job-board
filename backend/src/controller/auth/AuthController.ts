@@ -86,6 +86,13 @@ class AuthController{
         const {email,password} = req.body;
         const getUserInfoQuery = `SELECT email,password FROM user WHERE email = ?`;
 
+        const token = req.cookies.token;
+
+        if(token){
+            res.json({"Status":"","Message":"You are already login"});
+            return;
+        }
+
         try {
             const results = await mysqlIntance.query<User[]>(getUserInfoQuery,[email]);
             const user: User|undefined = results[0][0];
@@ -101,7 +108,19 @@ class AuthController{
             const decrypt = await bcrypt.compare(password,passwordFromDB);
 
             if(decrypt){
-                
+                const token = jwt.sign({email:email},secert_key,{algorithm:"HS256",expiresIn:"1h"});
+
+                res.cookie("token",token,{
+                    httpOnly:true,
+                    secure:false,
+                    sameSite:"lax",
+                    maxAge:60*60*1000
+                });
+
+                res.json({
+                    "Status":"Successful",
+                    "Message":"User is login"
+                });
             }
         } catch (error) {
             console.log(error);
