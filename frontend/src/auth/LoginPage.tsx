@@ -61,7 +61,7 @@ function LoginPage(){
                         <span className={`${isMissingInfo?"block":"hidden"} lg:text-[16px]`}>Missing Infomation</span>
                         <div className="flex flex-row absolute lg:w-[28vw] bottom-12">
                             <button type="button" onClick={() => navigate("/")} className="">Back</button>
-                            <button onClick={login}className="bg-green-500 text-white font-semibold rounded-md absolute lg:left-[50%] lg:w-[5vw] lg:translate-x-[-2.5vw]">Sign Up</button>
+                            <button onClick={login}className="bg-green-500 text-white font-semibold rounded-md absolute lg:left-[50%] lg:w-[5vw] lg:translate-x-[-2.5vw]">Login</button>
                             <button className="absolute right-0">Forgot Password</button>
                         </div>
                     </div>
