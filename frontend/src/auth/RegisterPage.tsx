@@ -51,7 +51,7 @@ function RegisterPage(){
                     return;
                 }
 
-                navigate("/")
+                navigate(-1)
             });
         } catch (error) {
             console.log(error);

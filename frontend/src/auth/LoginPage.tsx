@@ -37,7 +37,7 @@ function LoginPage(){
                password:userCredentials.password
             }).then((res)=>{
                 console.log(res)
-                navigate("/")
+                navigate(-1)
             });
         } catch (error) {
             console.log(error);
