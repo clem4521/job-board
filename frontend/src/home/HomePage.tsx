@@ -21,7 +21,7 @@ function HomePage(){
     return(
         <div>
             <NavBar/>
-            <main className="border">
+            <main className="w-full min-h-[95vh] box-border">
                 <h1>Home</h1>
                 <div className="relative left-[50%] w-[30vw] translate-x-[-15vw] text-[12px] lg:text-[16px] flex flex-col gap-4 ">
                     {posts.length>0?(
@@ -34,7 +34,7 @@ function HomePage(){
                             </div>
                         </Link>
                     ))):(
-                        <div>
+                        <div className="text-center">
                             <span>There is no job post at the moment</span>
                         </div>
                     )

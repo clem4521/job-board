@@ -37,7 +37,7 @@ function LoginPage(){
                password:userCredentials.password
             }).then((res)=>{
                 console.log(res)
-                navigate("/")
+                navigate(-1)
             });
         } catch (error) {
             console.log(error);
@@ -48,21 +48,21 @@ function LoginPage(){
         <>
            <form>
                  <div className="relative left-[50%] top-[5vh] translate-x-[-15vw] border w-[30vw] h-[40vh] rounded-sm p-[1%] flex flex-col">
-                    <h1 className="text-4xl font-bold">Login</h1>
+                    <h1 className="lg:text-[20px] font-bold">Login</h1>
                     <div>
                         <div className="flex flex-col">
-                            <label className="lg:text-[20px]">Email</label>
-                            <input value={userCredentials.email} onChange={(e)=>{setUserCredentials({...userCredentials,email:e.target.value})}} type="email" placeholder="example@gmail.com" className="outline-1 h-8 pl-[0.5vw]"/>
+                            <label className="lg:text-[16px]">Email</label>
+                            <input value={userCredentials.email} onChange={(e)=>{setUserCredentials({...userCredentials,email:e.target.value})}} type="email" placeholder="example@gmail.com" className="outline-1 pl-[0.5vw]"/>
                         </div>
                         <div className="flex flex-col">
-                            <label className="lg:text-[20px]">Password</label>
-                            <input value={userCredentials.password} onChange={(e)=>{setUserCredentials({...userCredentials,password:e.target.value})}} type="password" placeholder="pdfjeh172@i" className="outline-1 h-8 pl-[0.5vw]"/>
+                            <label className="lg:text-[16px]">Password</label>
+                            <input value={userCredentials.password} onChange={(e)=>{setUserCredentials({...userCredentials,password:e.target.value})}} type="password" placeholder="pdfjeh172@i" className="outline-1 pl-[0.5vw]"/>
                         </div>
-                        <span className={`${isMissingInfo?"block":"hidden"}`}>Missing Infomation</span>
-                        <button onClick={login} className="bg-green-500 text-white font-bold w-[4vw] translate-x-[11.5vw] mt-[4%] mb-[4%] rounded-lg lg:text-[20px]">Login</button>
-                        <div className="flex lg:text-[20px]">
+                        <span className={`${isMissingInfo?"block":"hidden"} lg:text-[16px]`}>Missing Infomation</span>
+                        <div className="flex flex-row absolute lg:w-[28vw] bottom-12">
                             <button type="button" onClick={() => navigate("/")} className="">Back</button>
-                            <button className="ml-auto">Forgot Password</button>
+                            <button onClick={login}className="bg-green-500 text-white font-semibold rounded-md absolute lg:left-[50%] lg:w-[5vw] lg:translate-x-[-2.5vw]">Login</button>
+                            <button className="absolute right-0">Forgot Password</button>
                         </div>
                     </div>
                 </div>
