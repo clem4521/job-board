@@ -76,11 +76,11 @@ function RegisterPage(){
                 </div>
                 <span className={`${isMissingInfo?"block":"hidden"} lg:text-[16px]`}>Missing Infomation</span>
                 <span className={`${isEmailExist?"block":"hidden"} lg:text-[16px]`}>Email Already Exists</span>
-                    <div className="flex flex-row absolute lg:w-[28vw] bottom-15">
-                        <button type="button" onClick={() => navigate("/")} className="">Back</button>
-                        <button onClick={createNewUser}className="bg-green-500 text-white font-semibold rounded-md absolute lg:left-[50%] lg:w-[5vw] lg:translate-x-[-2.5vw]">Sign Up</button>
-                        <button className="absolute right-0">Forgot Password</button>
-                    </div>
+                <div className="flex flex-row mt-10 lg:w-[28vw]">
+                    <button type="button" onClick={() => navigate("/")} className="">Back</button>
+                    <button onClick={createNewUser}className="bg-green-500 text-white font-semibold rounded-md absolute lg:left-[50%] lg:w-[5vw] lg:translate-x-[-2.5vw]">Sign Up</button>
+                    <button className="absolute right-0 xl:right-8">Forgot Password</button>
+                </div>
             </form>
         </div>
     )
