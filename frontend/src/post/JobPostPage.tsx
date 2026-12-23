@@ -12,6 +12,45 @@ function JobPostPage(){
 
     let navigate = useNavigate();
 
+    const checkAuth = ():boolean => {
+        try {
+            instance.get("/api/auth/isAuthenicate").then((res)=>{
+                if(res.data === true){
+                    setIsAuthenicate(true);
+                    return true;
+                }else{
+                    setIsAuthenicate(false);
+                }
+            })
+        } catch (error) {
+            console.clear();
+            return false;  
+        }
+
+        return false;
+    }
+
+    const [isAuthenicate,setIsAuthenicate] = useState<boolean>(checkAuth);
+
+    const apply = () => {
+        try {
+            if(isAuthenicate){
+                //TODO:Create the page to put your details;
+                navigate("")
+            }else{
+                const warningContent = document.getElementById("warning") as HTMLSpanElement;
+                warningContent.style.color = "red";
+                warningContent.style.fontWeight = "700"
+
+                navigate("/auth/register")
+            }
+        } catch (error:any) {
+            console.log(error)
+        }
+        
+        
+    }
+
     useEffect(()=>{
         instance.get(`/api/jobs/${id}`)
         .then((res)=>{
@@ -71,7 +110,9 @@ function JobPostPage(){
                             </div>
                         }
 
-                        <button className={`bg-green-500 text-white font-semibold w-20 rounded-md pb-1 mt-3 ${isEmpty?"hidden":"block"}`}>
+                        <span id="warning" className={`${isAuthenicate?"hidden":"block"}`}>NEED TO LOGIN OR REGISTER BEFORE APPLYING</span>
+
+                        <button onClick={apply} className={`bg-green-500 text-white font-semibold w-20 rounded-md pb-1 mt-3 ${isEmpty?"hidden":"block"}`}>
                             Apply
                         </button>
                     </div>
